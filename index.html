@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praxis Studios: AI-native software for the institutions that run on trust</title>
+<meta name="description" content="Praxis Studios builds AI-native software with strict tenant isolation. QLegal for law firms. K-12 Dashboard for schools.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%233A2BFF'/><circle cx='50' cy='50' r='22' fill='%23FFD23F'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14083A;--blue:#3A2BFF;--coral:#FF5A5F;--sun:#FFD23F;--mint:#1FE3B4;--paper:#FFF7EC;
+--display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;--body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.6 var(--body);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.02;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0}
+.logo{font:800 1.35rem var(--display);text-decoration:none;display:flex;align-items:center;gap:.6rem}
+.logo i{width:1.5rem;height:1.5rem;border-radius:50%;background:var(--sun);box-shadow:-.55rem 0 0 var(--coral)}
+nav a{margin-left:1.6rem;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+/* hero */
+.hero{background:var(--blue);color:var(--paper);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:46rem;height:46rem;border-radius:50%;background:var(--coral);right:-14rem;top:-20rem;opacity:.95}
+.hero::after{content:"";position:absolute;width:22rem;height:22rem;border-radius:50%;background:var(--sun);left:-9rem;bottom:-12rem}
+.hero .wrap{position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center;padding:3rem 0 5.5rem}
+.hero h1{font-weight:800;font-size:clamp(2.8rem,6.4vw,5.6rem)}
+.hero p.lede{font-size:1.25rem;max-width:32rem;margin:1.6rem 0 2.2rem}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.95rem 1.5rem;border-radius:999px;font-weight:600;text-decoration:none;background:var(--sun);color:var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:2px solid var(--paper);color:var(--paper)}
+/* isolation lab */
+.lab{background:var(--paper);color:var(--ink);border-radius:2rem;padding:1.6rem;box-shadow:0 2rem 0 -.6rem var(--ink)}
+.lab h2{font-size:1.35rem;margin-bottom:.3rem}
+.lab .hint{font-size:.95rem;opacity:.75;margin-bottom:1.2rem}
+.grp{margin-bottom:1.2rem}
+.grp b{display:block;font:800 1rem var(--display);margin-bottom:.5rem}
+.vaults{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+button.vault,button.row{font:600 .95rem var(--body);color:var(--ink);cursor:pointer;border:2px solid var(--ink);background:#fff;transition:background .2s,transform .2s,opacity .2s}
+button.vault{border-radius:1.2rem;padding:.9rem .4rem;display:flex;flex-direction:column;align-items:center;gap:.35rem}
+button.vault span{font-size:.78rem;font-weight:500;opacity:.75}
+.slab{border:2px solid var(--ink);border-radius:1.2rem;overflow:hidden;background:#fff}
+button.row{display:block;width:100%;text-align:left;padding:.65rem 1rem;border:0;border-bottom:2px dashed var(--ink);border-radius:0}
+button.row:last-child{border-bottom:0}
+.grp[data-g=legal] button[aria-pressed=true]{background:var(--coral)}
+.grp[data-g=k12] button[aria-pressed=true]{background:var(--mint)}
+.vault[aria-pressed=true]{transform:translateY(-4px)}
+.grp.dim button:not([aria-pressed=true]){opacity:.55}
+.cap{background:var(--ink);color:var(--paper);border-radius:1.2rem;padding:1rem 1.2rem;font-size:.98rem;min-height:4.8rem}
+/* sections */
+section{padding:clamp(4rem,8vw,7rem) 0}
+section h2{font-size:clamp(2.2rem,4.6vw,3.8rem);font-weight:800;max-width:18ch}
+.intro{max-width:40rem;margin-top:1.2rem;font-size:1.2rem}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:3rem}
+.prod{border-radius:2rem;padding:clamp(1.6rem,3vw,2.6rem);display:flex;flex-direction:column;gap:1rem}
+.prod h3{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800}
+.prod.q{background:var(--coral)}.prod.k{background:var(--mint)}
+.prod ul{padding:0;list-style:none;display:grid;gap:.6rem;margin-top:.6rem}
+.prod li{padding-left:1.6rem;position:relative}
+.prod li::before{content:"";position:absolute;left:0;top:.55em;width:.8rem;height:.8rem;border-radius:50%;background:var(--ink)}
+.tag{align-self:flex-start;background:var(--ink);color:var(--paper);border-radius:999px;padding:.3rem .9rem;font-size:.9rem;font-weight:600}
+/* pipeline */
+.dark{background:var(--ink);color:var(--paper)}
+.pipe{list-style:none;padding:0;margin-top:3rem;display:grid;grid-template-columns:repeat(7,1fr);gap:.6rem;counter-reset:s}
+.pipe li{counter-increment:s;background:#2A1A66;border-radius:1.2rem;padding:1rem .9rem;font-weight:600;font-size:.98rem;min-height:7.2rem;display:flex;flex-direction:column;justify-content:space-between}
+.pipe li::before{content:counter(s);font:800 1.7rem var(--display);color:var(--sun)}
+.pipe li.gate{background:var(--sun);color:var(--ink)}
+.pipe li.gate::before{color:var(--ink)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem}
+.rules p{border-top:3px solid var(--sun);padding-top:1rem}
+.rules strong{display:block;font:800 1.3rem var(--display);margin-bottom:.3rem}
+/* shared */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:3rem}
+.split>div{border-radius:2rem;padding:clamp(1.6rem,3vw,2.4rem)}
+.split h3{font-size:2rem;font-weight:800;margin-bottom:1rem}
+.shared{background:var(--sun)}.never{background:var(--blue);color:var(--paper)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none}
+.chips li{border:2px solid currentColor;border-radius:999px;padding:.3rem .95rem;font-weight:600}
+.note{margin-top:2rem;max-width:44rem;opacity:.85}
+footer{background:var(--ink);color:var(--paper);padding:3rem 0}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+@media (max-width:900px){.hero-grid,.products,.split,.rules{grid-template-columns:1fr}.pipe{grid-template-columns:repeat(2,1fr)}nav{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="hero">
+ <div class="wrap">
+  <header class="top">
+   <a class="logo" href="#"><i></i>Praxis Studios</a>
+   <nav aria-label="Main"><a href="#products">Products</a><a href="#how">How we build</a><a href="#trust">Trust</a></nav>
+  </header>
+  <div class="hero-grid">
+   <div>
+    <h1>Software for institutions that run on trust.</h1>
+    <p class="lede">Praxis Studios builds AI-native products for law firms and schools. Every customer's data stays fenced off from every other customer's, by design.</p>
+    <div class="btns"><a class="btn" href="#products">See our products</a><a class="btn ghost" href="#trust">How we protect data</a></div>
+   </div>
+   <div class="lab" role="group" aria-labelledby="labT">
+    <h2 id="labT">Try the isolation</h2>
+    <p class="hint">Select a customer to see what they get.</p>
+    <div class="grp" data-g="legal">
+     <b>QLegal: law firms</b>
+     <div class="vaults">
+      <button class="vault" aria-pressed="false" data-n="Law firm A">Firm A<span>own database</span></button>
+      <button class="vault" aria-pressed="false" data-n="Law firm B">Firm B<span>own database</span></button>
+      <button class="vault" aria-pressed="false" data-n="Law firm C">Firm C<span>own database</span></button>
+     </div>
+    </div>
+    <div class="grp" data-g="k12">
+     <b>K-12 Dashboard: schools</b>
+     <div class="slab">
+      <button class="row" aria-pressed="false" data-n="School A">School A</button>
+      <button class="row" aria-pressed="false" data-n="School B">School B</button>
+      <button class="row" aria-pressed="false" data-n="School C">School C</button>
+     </div>
+    </div>
+    <p class="cap" id="cap" aria-live="polite">Each law firm gets its own database and its own encryption key. Each school's rows are locked to that school.</p>
+   </div>
+  </div>
+ </div>
+</div>
+
+<main>
+<section id="products">
+ <div class="wrap">
+  <h2>Two products, one standard of care.</h2>
+  <p class="intro">We start where the data is sensitive and the work is repetitive, then let AI do the reading while people keep the decisions.</p>
+  <div class="products">
+   <article class="prod q">
+    <span class="tag">Legal intelligence</span>
+    <h3>QLegal</h3>
+    <p>Research built for Qatar. Ask a question, get answers grounded in the Al Meezan legal corpus.</p>
+    <ul><li>Ingests the Al Meezan corpus with scheduled jobs</li><li>A separate database for every law firm</li><li>A separate encryption key for every law firm</li><li>Private networking: no public database access</li></ul>
+   </article>
+   <article class="prod k">
+    <span class="tag">School intelligence</span>
+    <h3>K-12 Dashboard</h3>
+    <p>One view of how a school is doing, pulled from the systems it already uses.</p>
+    <ul><li>Connectors to school ERP systems, built custom first</li><li>Row-level security keeps each school's data apart</li><li>Treats minors' data with extra care</li><li>Private networking: no public database access</li></ul>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="how" class="dark">
+ <div class="wrap">
+  <h2>AI writes code. People approve it.</h2>
+  <p class="intro">Our AI engineering tools work as contributors. They never touch production and never hold standing credentials.</p>
+  <ol class="pipe" aria-label="Release pipeline">
+   <li>Ticket</li><li>Agent opens a pull request</li><li>CI: tests and security scan</li><li>Dev</li><li>Staging</li><li class="gate">Human approval</li><li>Production</li>
+  </ol>
+  <div class="rules">
+   <p><strong>No stored secrets</strong>Deployments use short-lived identity (OIDC) instead of passwords kept in a repository.</p>
+   <p><strong>Reviewed by default</strong>Branch protection, required review, code scanning and secret scanning on every repository.</p>
+   <p><strong>Infrastructure as code</strong>Environments are written down and versioned, so they can be rebuilt and audited.</p>
+  </div>
+ </div>
+</section>
+
+<section id="trust">
+ <div class="wrap">
+  <h2>What we share, and what we never do.</h2>
+  <p class="intro">A shared platform keeps us fast. Hard walls around customer data keep you safe.</p>
+  <div class="split">
+   <div class="shared"><h3>Shared</h3><ul class="chips"><li>Release pipeline</li><li>Identity</li><li>Monitoring</li><li>Container registry</li><li>Policy and defense</li><li>Billing</li><li>AI gateway</li></ul></div>
+   <div class="never"><h3>Never shared</h3><ul class="chips"><li>Databases</li><li>Encryption keys</li><li>File storage</li><li>Customer data</li></ul></div>
+  </div>
+  <p class="note">The AI gateway redacts, logs and limits every request to a model. Each product runs in its own subscription with its own identities and keys. We are designing for Microsoft Azure in Qatar Central, and any model hosted elsewhere is reached only through the gateway.</p>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a class="logo" href="#"><i></i>Praxis Studios</a><span>Doha, Qatar</span></div></footer>
+
+<script>
+(function(){
+ var cap=document.getElementById('cap');
+ var msg={
+  legal:function(n){return n+' has its own PostgreSQL database and its own encryption key. No other firm can reach it.';},
+  k12:function(n){return n+' shares the platform, but its rows are locked to it by row-level security. Student data stays inside that fence.';}
+ };
+ document.querySelectorAll('.grp').forEach(function(g){
+  g.querySelectorAll('button').forEach(function(b){
+   b.addEventListener('click',function(){
+    document.querySelectorAll('.grp').forEach(function(o){
+     o.classList.remove('dim');
+     o.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    });
+    b.setAttribute('aria-pressed','true');
+    document.querySelectorAll('.grp').forEach(function(o){if(o!==g)o.classList.add('dim');});
+    cap.textContent=msg[g.dataset.g](b.dataset.n);
+   });
+  });
+ });
+})();
+</script>
+</body>
+</html>
