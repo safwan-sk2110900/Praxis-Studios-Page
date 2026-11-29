@@ -1,0 +1,5 @@
+﻿{
+  "Description": "Domain ownership verification file for Microsoft 365 - place in the website root",
+  "Domain": "praxisstudios.co",
+  "Id": "aefcfe34-6f4d-40dd-b237-67d3e8276535"
+}
